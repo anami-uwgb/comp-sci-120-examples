@@ -115,6 +115,19 @@
 
     select.value = "January";
     createCalendar("January");
+    a();
+    b();
+
+    function a(){
+        const startMonth = "March";
+        console.log(`Daylight Saving starts in ${startMonth}`);
+        console.log(`You selected ${select.value}`);
+    }
+
+    function b(){
+        const endMonth = "November";
+        console.log(`Daylight Saving ends in ${endMonth}`);
+    }
 
 </script>
 
