@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en-US">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>JavaScript Event Example</title>
+</head>
+
+<body>
+    <button>Click me</button>
+    <p id="count"></p>
+    <script>
+        // JavaScript goes here    
+        const button = document.querySelector("button");
+        const count = document.querySelector("#count");
+
+        let clicks = 0; // count the number of clicks
+
+        // generate a random number 
+        function random(number) {
+            return Math.floor(Math.random() * (number + 1));
+        }
+
+        // changes the background color of the HTML page
+        // function changeBackground() {
+        //     const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
+        //     console.log(randomColor);
+        //     document.body.style.backgroundColor = randomColor;
+        // }
+
+        // counts and prints the number of clicks
+        function countClicks(){
+            clicks++; 
+            count.textContent = `Clicks: ${clicks}`;
+
+        }
+
+        // control the change of background based on the number of clicks 
+        function limitedChange(e){
+            const randomColor = `rgb(${random(255)} ${random(255)} ${random(255)})`;
+            console.log(randomColor);
+            // document.body.style.backgroundColor = randomColor;
+            e.target.style.backgroundColor = randomColor;
+            if(clicks === 5){
+                button.removeEventListener("click", limitedChange);
+                button.textContent = "No more colors!";
+            }
+            
+        }
+
+        // add an event handler 
+        button.addEventListener("click", limitedChange);
+
+        // add a second event listener to count the number of clicks 
+        button.addEventListener("click", countClicks);
+
+        button.addEventListener("focus", () => {
+            console.log("The button is in focus!");
+        })
+
+
+    </script>
+</body>
+
+</html>
