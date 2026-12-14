@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <title>JavaScript Object Example</title>
+</head>
+
+
+<body>
+    <div>
+    <label for="name">Name</label>
+    <input id ="name" type="text"/>
+
+    <label for="value">Value</label>
+    <input id ="value" type="text"/>
+
+    </div>
+    <p>
+        <input type="button" value="Add Member" id="add"/>
+    </p>
+    <p>
+        <ul id="list"></ul>
+    </p>
+    
+    
+</body>
+
+<script>
+
+    const person = {};
+    const nameInput = document.querySelector("#name");
+    const valueInput = document.querySelector("#value");
+
+    const list = document.querySelector("#list");
+    const keys = [];
+
+    document.querySelector("#add").addEventListener("click", () =>{
+        const key = nameInput.value;
+        person[key] = valueInput.value;
+        keys.push(key);
+        list.textContent = "";
+        for(const k of keys){
+            const li = document.createElement("li");
+            li.textContent = `${k}: ${person[k]}`;
+            list.appendChild(li);
+        }
+
+    });
+
+</script>
+</html>
